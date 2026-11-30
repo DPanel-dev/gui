@@ -18,15 +18,15 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: '20'
 
       - name: Set up Go
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@v6
         with:
           go-version-file: go.mod
           cache: true
@@ -37,7 +37,7 @@ jobs:
 
       - name: Cache wails3 CLI
         id: cache-wails
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: ~\go\bin\wails3.exe
           key: ${{ runner.os }}-wails3-beta28-${{ steps.date.outputs.date }}
@@ -55,7 +55,7 @@ jobs:
           wails3 task windows:build PRODUCTION=true ARCH=${{ matrix.arch }} OUTPUT=bin/dpanel-desktop-${{ matrix.arch }}.exe
 
       - name: Upload to Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ github.ref_name }}
           name: ${{ github.ref_name }}
@@ -81,15 +81,15 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: '20'
 
       - name: Set up Go
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@v6
         with:
           go-version-file: go.mod
           cache: true
@@ -100,7 +100,7 @@ jobs:
 
       - name: Cache wails3 CLI
         id: cache-wails
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: ~\go\bin\wails3.exe
           key: ${{ runner.os }}-wails3-beta28-${{ steps.date.outputs.date }}
@@ -114,7 +114,7 @@ jobs:
 
       - name: Cache NSIS
         id: cache-nsis
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: 'C:\Program Files (x86)\NSIS'
           key: ${{ runner.os }}-nsis-v1
@@ -187,7 +187,7 @@ jobs:
           Rename-Item "bin\dpanel-desktop-${{ matrix.arch }}-installer.exe" "dpanel-desktop-${{ matrix.edition }}-${{ matrix.arch }}-installer.exe"
 
       - name: Upload to Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ github.ref_name }}
           name: ${{ github.ref_name }}
@@ -213,7 +213,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Download Desktop Binary
         env:
@@ -252,7 +252,7 @@ jobs:
           7z a bin/dpanel-desktop-${{ matrix.edition }}-${{ matrix.arch }}-portable.zip dpanel-desktop
 
       - name: Upload to Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ github.ref_name }}
           name: ${{ github.ref_name }}
@@ -276,13 +276,13 @@ jobs:
         arch: [amd64, arm64]
     runs-on: macos-15-intel
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: '20'
 
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v6
         with:
           go-version-file: go.mod
           cache: true
@@ -324,7 +324,7 @@ jobs:
             "bin/dpanel-desktop-${{ matrix.edition }}-darwin-${{ matrix.arch }}.app.zip"
 
       - name: Upload macOS package
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ github.ref_name }}
           name: ${{ github.ref_name }}
@@ -346,7 +346,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out DPanel Homebrew repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           repository: DPanel-dev/homebrew
           token: ${{ secrets.MY_GITHUB_TOKEN }}
@@ -504,7 +504,7 @@ jobs:
             --repo "${{ github.repository }}" --dir bin --pattern "dpanel-desktop-*"
 
       - name: Publish GUI release with run number
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ env.GUI_RELEASE_TAG }}
           name: ${{ env.GUI_RELEASE_TAG }}
